@@ -35,9 +35,7 @@ class FederatedServer:
         for device in self.devices:
             device.set_weights(avg_qcnn_model_weights)
 
-        # Set the averaged model weights to the server device
-        self.server_device.initial_point = avg_qcnn_model_weights
-        self.server_device.train_qcnn()
+
         server_test_acc = self.server_device.evaluate()
         with open(f"{self.log_folder}/server_objective_values.txt", "a") as f:
             f.write(f"Comm Round: {round_num} | server_objective_values = {self.server_device.objective_func_vals}\n")

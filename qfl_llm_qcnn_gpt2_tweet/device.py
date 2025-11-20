@@ -33,14 +33,9 @@ class Device:
             train_ind, eval_ind = train_test_split(list(range(len(self.data_set))), train_size=0.8, random_state=42)
             self.data_train = self.data_set.select(train_ind)
             self.data_test = self.data_set.select(eval_ind)
-
-            # self.data_train, self.data_test = train_test_split(list(range(len(self.data_set_encoded))), train_size=0.8, random_state=42)
-            # self.data_train, self.data_test = self.data_set_encoded.train_test_split(test_size=0.2, seed=42).values()
-
             self.val_set = None
             self.test_set = None
 
-            # for llm
             # self.llm_train_dataset, self.llm_eval_dataset = train_test_split(list(range(len(self.data_set))), train_size=0.8, random_state=42)
             train_indices, eval_indices = train_test_split(list(range(len(self.data_set))), train_size=0.8, random_state=42)
             self.llm_train_dataset = self.data_set.select(train_indices)
@@ -68,14 +63,7 @@ class Device:
         self.llm_f1_score = []
 
     def callback_graph(self, weights, obj_func_eval):
-        # clear_output(wait=True)
         self.objective_func_vals.append(obj_func_eval)
-        # plt.title(f"Device {self.device_id} Objective Function Value vs. Iteration")
-        # plt.xlabel("Iteration")
-        # plt.ylabel("Objective Function Value")
-        # plt.plot(range(len(self.objective_func_vals)), self.objective_func_vals)
-        # plt.show()
-
 
 
     # LLM fine-tuning

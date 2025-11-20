@@ -19,7 +19,6 @@ There are 4 folders:
 - python main.py (In their respective folders) 
 
 
-
 #References:
 1. https://qiskit-community.github.io/qiskit-machine-learning/
 2. https://qiskit-community.github.io/qiskit-machine-learning/tutorials/11_quantum_convolutional_neural_networks.html https://www.cs.toronto.edu/~kriz/cifar.html

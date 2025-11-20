@@ -37,8 +37,7 @@ class FederatedServer:
 
 
         # Set the averaged model weights to the server device
-        self.server_device.initial_point = avg_qcnn_model_weights
-        self.server_device.train_qcnn()
+
         server_test_acc = self.server_device.evaluate()
         with open(f"{self.log_folder}/server_objective_values.txt", "a") as f:
             f.write(f"Comm Round: {round_num} | server_objective_values = {self.server_device.objective_func_vals}\n")
@@ -85,8 +84,6 @@ def main():
     # Initialize the server device with test set for QCNN (no training for server)
     server_device = Device(NUM_DEVICES, MAXITER, NUM_QUBITS, NUM_CLASSES, LOG_FOLDER, PEFT_METHOD, USE_LLM, True,
                            None, server_validation_dataset, server_test_dataset)
-    # server_device = Device(num_devices, maxiter, server_validation_dataset, server_test_dataset, num_qubits, num_classes, log_folder, lora, use_llm, is_server=True)
-
 
     print("Simulating federated learning...")
     federated_server = FederatedServer(devices, server_device, NUM_QUBITS, LOG_FOLDER)

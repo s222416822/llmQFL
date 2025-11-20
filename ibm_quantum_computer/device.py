@@ -77,15 +77,6 @@ class Device:
         self.ansatz = RealAmplitudes(num_qubits=self.num_features, reps=3)
         self.initial_point = np.asarray([0.5] * self.ansatz.num_parameters)
 
-        # self.vqc = VQC(
-        #     feature_map=self.feature_map,
-        #     ansatz=self.ansatz,
-        #     optimizer=self.optimizer,
-        #     callback=self.callback_graph,
-        #     initial_point=self.initial_point,
-        #     warm_start=True
-        # )
-
         pm = generate_preset_pass_manager(backend=self.backend, optimization_level=1)
         self.isa_qc_ansatz = pm.run(self.ansatz)
         self.isa_qc_feature_map = pm.run(self.feature_map)
@@ -113,14 +104,8 @@ class Device:
         )
 
     def callback_graph(self, weights, obj_func_eval):
-        # print(f"Object Func Value: {obj_func_eval}")
-        # clear_output(wait=True)
         self.objective_func_vals.append(obj_func_eval)
-        # plt.plot(range(len(self.objective_func_vals)), self.objective_func_vals)
-        # plt.xlabel("Iteration")
-        # plt.ylabel("Loss")
-        # plt.title(f"Device {self.idx}")
-        # plt.show()
+
 
     def training(self):
         start = time.time()

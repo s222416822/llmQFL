@@ -50,8 +50,7 @@ def main():
             devices_weights_list.append(device.vqc.weights)
 
         average_weights = np.mean(devices_weights_list, axis=0)
-        server_device.vqc.initial_point = average_weights
-        server_device.training()
+
 
         distances = []
         percentage = 10
@@ -68,23 +67,7 @@ def main():
 
         improvement_threshold = 0.02
         current_average_distance = sum(d[1] for d in distances) / len(distances)
-        with open(f"{LOG_FOLDER}/server.txt", 'a') as file:
-            file.write(
-                f"Comm_round: {n} - Device: {server_device.idx}  - train_acc: {server_device.train_score_q4:.2f} - test_acc: {server_device.test_score_q4:.2f}\n")
-        server_device.evaluate(average_weights)
-        with open(f"{LOG_FOLDER}/server_test.txt", 'a') as file:
-            file.write(f"Comm_round: {n} - Device: {server_device.idx} - test_acc: {server_device.test_score_q4_1}\n")
 
-        comm_time = time.time() - start_time
-        print(f"Communication time for round {n}: {comm_time:.4f} seconds")
-        with open(f"{LOG_FOLDER}/comm_time.txt", "a") as f:
-            f.write(f"Communication time for round {n}: {comm_time:.4f} seconds\n")
-
-    with open(f"{LOG_FOLDER}/objective_values_devices.txt", 'a') as file:
-        for device in devices_list:
-            file.write(f"Device {device.idx}: {device.objective_func_vals}\n")
-    with open(f"{LOG_FOLDER}/server_objective_values_devices.txt", 'a') as file:
-        file.write(f"Device {server_device.idx}: {server_device.objective_func_vals}\n")
 
 
 if __name__ == "__main__":

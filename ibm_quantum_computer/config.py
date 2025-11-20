@@ -26,7 +26,7 @@ LLM_USE = True
 
 # Logging setup
 CURRENT_TIME = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-LOG_FOLDER = f"logs/{CURRENT_TIME}_devicesimulator={SIMULATOR}_withLLM={LLM_USE}_{ADJUSTMENT_CHOICE}_genomic{TRAIN_SIZE}_average_{SELECTION_METHOD}_numDevices={NUM_DEVICES}"
+LOG_FOLDER = f"logs"
 os.makedirs(LOG_FOLDER, exist_ok=True)
 
 # Qiskit Runtime Service

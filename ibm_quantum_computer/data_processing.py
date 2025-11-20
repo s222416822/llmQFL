@@ -82,11 +82,6 @@ def load_and_process_data():
     encoded_sequences_np_reshaped = features_encoded_sequences_3D_np.reshape(features_encoded_sequences_3D_np.shape[0],
                                                                          -1)
     features_encoded_pca = PCA(n_components=4).fit_transform(encoded_sequences_np_reshaped)
-
-    # features = PCA(n_components=4).fit_transform(np.array(encoded_sequences).reshape(len(encoded_sequences), -1))
-    # alldevices_train_features, server_test_features, alldevices_train_labels, server_test_labels = train_test_split(
-    #     features, np.array(labels), train_size=0.8, random_state=42
-    # )
     alldevices_train_features, server_test_features, alldevices_train_labels, server_test_labels = train_test_split(
         features_encoded_pca, labels_encoded_sequences_3D_np, train_size=0.8, random_state=42
     )
